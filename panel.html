@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Control</title>
+    <link rel="stylesheet" href="css/panel.css">
+    
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Incidencias</h2>
+        <a href="registrar-incide.html">Registrar Incidencia</a>
+        <a href="ver_incidencia.html">Ver Incidencias</a>
+        <a href="reporte.html"> Generar Reporte</a>
+        <a href="#" onclick="cerrarSesion()"> Cerrar Sesión</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Bienvenido al Panel de Control</h1>
+        </div>
+        <div class="box">
+            <p>Desde aquí puedes gestionar las incidencias registradas en el sistema. Utiliza el menú lateral para navegar entre las funciones disponibles.</p>
+        </div>
+        <footer>
+            &copy; 2025 Sistema de Reporte de Incidencias
+        </footer>
+    </div>
+
+    <script>
+        function cerrarSesion() {
+            if (confirm("¿Deseas cerrar sesión?")) {
+                window.location.href = "login.html";
+            }
+        }
+    </script>
+</body>
+</html>

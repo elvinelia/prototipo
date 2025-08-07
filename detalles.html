@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Detalles de la Incidencia</title>
+  <link rel="stylesheet" href="css/estilo.css"> <!-- opcional -->
+  
+</head>
+<body>
+
+  <h1>Detalles de la Incidencia</h1>
+
+  <div class="detalle" id="detalleIncidencia">
+    <!-- Aquí se cargan los datos con JS -->
+  </div>
+
+  <a class="volver" href="super.html">← Volver al Panel</a>
+
+  <script>
+    // Simulación de obtención del detalle
+    const incidencia = JSON.parse(localStorage.getItem("incidenciaSeleccionada"));
+
+    if (!incidencia) {
+      document.getElementById("detalleIncidencia").innerHTML = "<p>No se encontró la incidencia.</p>";
+    } else {
+      document.getElementById("detalleIncidencia").innerHTML = `
+        <p><label>Título:</label> ${incidencia.titulo}</p>
+        <p><label>Tipo:</label> ${incidencia.tipo}</p>
+        <p><label>Descripción:</label> ${incidencia.descripcion || "N/A"}</p>
+        <p><label>Ubicación:</label> ${incidencia.ubicacion}</p>
+        <p><label>Fecha:</label> ${incidencia.fecha}</p>
+        <p><label>Reportado por:</label> ${incidencia.usuario}</p>
+        <p><label>Estado:</label> ${incidencia.estado}</p>
+        ${incidencia.imagen ? `<div class="imagen"><img src="${incidencia.imagen}" alt="Imagen del hecho" width="300"/></div>` : ''}
+      `;
+    }
+  </script>
+</body>
+</html>

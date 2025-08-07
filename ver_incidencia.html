@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ver Incidencias</title>
+    <link rel="stylesheet" href="css/ver.css">
+</head>
+<body>
+    <header>
+        <h1>Listado de Incidencias</h1>
+        <nav>
+            <a href="registrar-incide.html">Registrar Nueva</a>
+            <a href="reporte.html">Reporte Diario</a>
+        </nav>
+    </header>
+    <main>
+        <table id="tablaIncidencias">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Descripción</th>
+                    <th>Fecha</th>
+                    <th>Usuario</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </main>
+
+    <script>
+        const tabla = document.querySelector("#tablaIncidencias tbody");
+        const incidencias = JSON.parse(localStorage.getItem("incidencias")) || [];
+
+        incidencias.forEach(inc => {
+            const fila = document.createElement("tr");
+            fila.innerHTML = `
+                <td>${inc.titulo}</td>
+                <td>${inc.descripcion}</td>
+                <td>${inc.fecha}</td>
+                <td>${inc.usuario}</td>
+            `;
+            tabla.appendChild(fila);
+        });
+    </script>
+</body>
+</html>

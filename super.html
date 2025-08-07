@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel del Supervisor</title>
+  <link rel="stylesheet" href="css/estilo.css"> <!-- Opcional -->
+  
+</head>
+<body>
+  <h1>Panel del Supervisor</h1>
+
+  <section>
+    <h2>Incidencias Pendientes</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Tipo</th>
+          <th>Ubicación</th>
+          <th>Fecha</th>
+          <th>Reportado por</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaIncidencias">
+        <!-- Aquí se cargan dinámicamente -->
+      </tbody>
+    </table>
+  </section>
+
+  <a href="#" class="cerrar-sesion" onclick="cerrarSesion()">Cerrar sesión</a>
+
+  <script>
+    // Verificación de sesión
+    document.addEventListener("DOMContentLoaded", function () {
+      const usuario = localStorage.getItem("usuario");
+      if (usuario !== "supervisor") {
+        alert("Acceso denegado.");
+        window.location.href = "login.html";
+      }
+
+      cargarIncidencias();
+    });
+
+    // Simulación de datos
+    const incidencias = [
+      {
+        titulo: "Accidente en autopista",
+        tipo: "Accidente",
+        ubicacion: "Santiago",
+        fecha: "2025-08-06",
+        usuario: "reportero1",
+        estado: "pendiente"
+      },
+      {
+        titulo: "Robo en supermercado",
+        tipo: "Robo",
+        ubicacion: "Santo Domingo",
+        fecha: "2025-08-05",
+        usuario: "reportero2",
+        estado: "pendiente"
+      }
+    ];
+
+    function cargarIncidencias() {
+      const tabla = document.getElementById("tablaIncidencias");
+      tabla.innerHTML = ""; // Limpiar
+
+      incidencias.forEach((inc, index) => {
+        const fila = document.createElement("tr");
+        fila.innerHTML = `
+          <td>${inc.titulo}</td>
+          <td>${inc.tipo}</td>
+          <td>${inc.ubicacion}</td>
+          <td>${inc.fecha}</td>
+          <td>${inc.usuario}</td>
+          <td id="estado-${index}">${inc.estado}</td>
+          <td>
+            <button class="validar" onclick="validar(${index})">Validar</button>
+            <button class="rechazar" onclick="rechazar(${index})">Rechazar</button>
+          </td>
+        `;
+        tabla.appendChild(fila);
+      });
+    }
+
+    function validar(index) {
+      document.getElementById("estado-" + index).innerText = "validado";
+      alert("Incidencia validada correctamente.");
+    }
+
+    function rechazar(index) {
+      document.getElementById("estado-" + index).innerText = "rechazada";
+      alert("Incidencia rechazada.");
+    }
+
+    function cerrarSesion() {
+      localStorage.removeItem("usuario");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

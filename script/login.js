@@ -1,5 +1,5 @@
 function validarLogin() {
-    const email = document.getElementById("email").value;
+    const email = document.getElementById("username").value;
     const pass = document.getElementById("password").value;
 
     if (email === "" || pass === "") {
@@ -7,7 +7,10 @@ function validarLogin() {
         return false;
     }
 
-    alert("Simulación de inicio de sesión exitosa.");
-    window.location.href = "panel.html";
+    // Simular login exitoso: guardar el usuario en localStorage
+    localStorage.setItem("usuarioLogeado", email);
+
+    alert("Inicio de sesión exitoso.");
+    window.location.href = "panel.html"; // redirige al panel
     return false;
 }

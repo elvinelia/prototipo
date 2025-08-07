@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Incidencia</title>
+    <link rel="stylesheet" href="css/incide.css">
+</head>
+<body>
+    <header>
+        <h1>Registrar Incidencia</h1>
+        <nav>
+            <a href="ver_incidencia.html">Ver Incidencias</a>
+            <a href="reporte.html">Reporte Diario</a>
+        </nav>
+    </header>
+    <main>
+        <form id="formIncidencia">
+            <label for="titulo">Título:</label>
+            <input type="text" id="titulo" name="titulo" required>
+
+            <label for="descripcion">Descripción:</label>
+            <textarea id="descripcion" name="descripcion" required></textarea>
+
+            <label for="fecha">Fecha:</label>
+            <input type="date" id="fecha" name="fecha" required>
+
+            <label for="usuario">Usuario:</label>
+            <input type="text" id="usuario" name="usuario" required>
+
+            <button type="submit">Guardar Incidencia</button>
+        </form>
+    </main>
+
+    <script>
+        document.getElementById("formIncidencia").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const incidencia = {
+                titulo: document.getElementById("titulo").value,
+                descripcion: document.getElementById("descripcion").value,
+                fecha: document.getElementById("fecha").value,
+                usuario: document.getElementById("usuario").value
+            };
+
+            let incidencias = JSON.parse(localStorage.getItem("incidencias")) || [];
+            incidencias.push(incidencia);
+            localStorage.setItem("incidencias", JSON.stringify(incidencias));
+
+            alert("Incidencia registrada correctamente");
+            this.reset();
+        });
+    </script>
+</body>
+</html>

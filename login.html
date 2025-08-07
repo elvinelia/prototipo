@@ -1,22 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>login</title>
-        <link rel="stylesheet" href="css/login.css">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login</title>
+  <link rel="stylesheet" href="css/login.css" />
 </head>
 <body>
-    <h1>Login</h1>
+  <h1>Login</h1>
   <form onsubmit="return validarLogin()">
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required><br><br>
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required><br><br>
-        <button type="submit">Login</button>
-    </form>
-    <p>No tienes cuenta? <a href="registro.html">Registrate aqui</a></p>
-    
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required autocomplete="username" /><br /><br />
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required autocomplete="current-password" /><br /><br />
+    <button type="submit">Login</button>
+  </form>
+  <p>No tienes cuenta? <a href="registro.html">Registrate aqui</a></p>
+
+  <script>
+    function validarLogin() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!username || !password) {
+        alert("Completa todos los campos.");
+        return false;
+      }
+
+      // Obtener usuarios registrados de localStorage
+      const usuarios = JSON.parse(localStorage.getItem("usuariosRegistrados")) || [];
+
+      // Buscar usuario válido
+      const usuarioValido = usuarios.find(u => u.username === username && u.password === password);
+
+      if (usuarioValido) {
+        // Guardar usuario logueado para la sesión
+        localStorage.setItem("usuarioLogeado", username);
+        // Redirigir al panel
+        window.location.href = "panel.html";
+        return false; // Evitar recarga
+      } else {
+        alert("Usuario o contraseña incorrectos.");
+        return false;
+      }
+    }
+  </script>
 </body>
 </html>

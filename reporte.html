@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte Diario</title>
+    <link rel="stylesheet" href="css/reporte.css">
+</head>
+<body>
+    <header>
+        <h1>Reporte Diario de Incidencias</h1>
+        <nav>
+            <a href="registrar-incide.html">Registrar Nueva</a>
+            <a href="ver_incidencia.html">Ver Incidencias</a>
+        </nav>
+    </header>
+    <main>
+        <section id="resumen">
+            <p>Total de Incidencias: <span id="total"></span></p>
+            <p>Última Incidencia Registrada: <span id="ultima"></span></p>
+        </section>
+    </main>
+
+    <script>
+        const incidencias = JSON.parse(localStorage.getItem("incidencias")) || [];
+        document.getElementById("total").textContent = incidencias.length;
+
+        if (incidencias.length > 0) {
+            const ultima = incidencias[incidencias.length - 1];
+            document.getElementById("ultima").textContent = `${ultima.titulo} (${ultima.fecha})`;
+        } else {
+            document.getElementById("ultima").textContent = "No hay incidencias registradas.";
+        }
+    </script>
+</body>
+</html>

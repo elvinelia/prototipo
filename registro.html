@@ -1,24 +1,55 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Registrarse</title>
-            <link rel="stylesheet" href="css/registro.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registrarse</title>
+    <link rel="stylesheet" href="css/registro.css" />
+</head>
+<body>
+    <h1>Registro</h1>
+    <form id="formRegistro">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required /><br /><br />
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required /><br /><br />
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required /><br /><br />
+        <button type="submit">Registrar</button>
+    </form>
+    <p>Ya tienes cuenta? <a href="login.html">Inicia sesión aquí</a></p>
 
-    </head>
-    <body>
-        <h1>Registro</h1>
-        <form action="/submit-registration" method="post">
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="username" required><br><br>
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required><br><br>
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" required><br><br>
-            <button type="submit">Registrar</button>
-        </form>
-        <p>Ya tienes cuenta? <a href="login.html">Inicia sesion aqui</a></p>
-        
-    </body>
-    </html>
+    <script>
+      document.getElementById("formRegistro").addEventListener("submit", function(event) {
+        event.preventDefault(); // evita recarga
+
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        if (!username || !email || !password) {
+          alert("Por favor, completa todos los campos.");
+          return;
+        }
+
+        // Aquí podrías validar email con regex si quieres.
+
+        // Simular guardar usuario (ejemplo con localStorage)
+        let usuarios = JSON.parse(localStorage.getItem("usuariosRegistrados")) || [];
+
+        // Verificar si el email o username ya existe
+        const existe = usuarios.some(u => u.email === email || u.username === username);
+        if (existe) {
+          alert("El usuario o email ya están registrados.");
+          return;
+        }
+
+        usuarios.push({ username, email, password });
+        localStorage.setItem("usuariosRegistrados", JSON.stringify(usuarios));
+
+        alert("Registro exitoso. Ahora puedes iniciar sesión.");
+        window.location.href = "login.html"; // redirigir a login
+      });
+    </script>
+</body>
+</html>
